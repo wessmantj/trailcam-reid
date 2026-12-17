@@ -1,0 +1,17 @@
+#!/bin/sh
+# Privacy guard: block committing images or anything under data/.
+# Raw personal trail cam photos must never enter git history.
+# Install with:  git config core.hooksPath scripts/git-hooks
+
+staged=$(git diff --cached --name-only)
+
+blocked=$(echo "$staged" | grep -Ei '^data/|\.(jpg|jpeg|png|heic|mp4|mov|avi|mkv)$' | grep -v '\.gitkeep$')
+
+if [ -n "$blocked" ]; then
+    echo "BLOCKED: refusing to commit image/video files or data/ contents:"
+    echo "$blocked" | sed 's/^/  /'
+    echo ""
+    echo "These may contain private photos or GPS/EXIF. If this is truly intended,"
+    echo "commit with --no-verify (and make sure GPS/EXIF is stripped first)."
+    exit 1
+fi

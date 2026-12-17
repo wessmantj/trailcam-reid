@@ -1,0 +1,27 @@
+# ---- Privacy-critical: never commit raw personal photos or data ----
+data/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model checkpoints / artifacts live outside git
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Experiment tracking
+mlruns/
+mlartifacts/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/

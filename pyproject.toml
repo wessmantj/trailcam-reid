@@ -1,0 +1,32 @@
+[project]
+name = "trailcam"
+version = "0.0.1"
+description = "Trail cam identifier (buck/doe/empty/other) + individual buck re-ID"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "pillow",
+    "pandas",
+    "matplotlib",
+    "pyyaml",
+    "mlflow",
+    "piexif",        # strip GPS/EXIF from JPEGs
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
